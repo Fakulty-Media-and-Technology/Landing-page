@@ -8,20 +8,13 @@ import { manrope_500, montserrat_800 } from '@/configs/fonts';
 import { AppButton, Carousel } from '@/components';
 import { ImagesData } from './HeroSection';
 import Image from 'next/image';
-import ReactPlayer from "react-player";
-import { usePathname } from 'next/navigation';
+import dynamic from 'next/dynamic';
+
+const ReactPlayer = dynamic(() => import('react-player'), { ssr: false });
 
 
 function DiscoverySection() {
     const [playingIndexes, setPlayingIndexes] = useState<number[]>([]);
-    const [routeUrl, setRouteUrl] = useState<string>('/');
-    const pathname = usePathname();
-
-    useEffect(() => {
-        if (typeof window !== "undefined") {
-            setRouteUrl(`${window.location.href}${pathname}`);
-        }
-    }, []);
 
     return (
         <section className='bg-white pt-10 md:pt-20 lg:pt-28 '>
